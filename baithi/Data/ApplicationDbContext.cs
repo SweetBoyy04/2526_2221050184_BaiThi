@@ -9,5 +9,6 @@ namespace baithi.Data
             : base(options)
         {
         }
+         public DbSet<TinhThanh> TinhThanh {get; set;}
 
     }}

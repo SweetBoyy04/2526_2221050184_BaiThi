@@ -8,5 +8,7 @@ namespace baithi.Models
         public string MaTinh{ get; set;} = default!;
         public string TenTinh{ get; set;} = default!;
 
+        public virtual ICollection<PhuongXa>? PhuongXas{get;set;}
+
     }
 }

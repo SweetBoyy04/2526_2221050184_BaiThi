@@ -21,11 +21,20 @@ namespace baithi.Migrations
                     b.Property<string>("MaPhuongXa")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("MaTinh")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("TenPhuongXa")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("TinhThanhMaTinh")
+                        .HasColumnType("TEXT");
+
                     b.HasKey("MaPhuongXa");
+
+                    b.HasIndex("TinhThanhMaTinh");
 
                     b.ToTable("PhuongXas");
                 });
@@ -42,6 +51,20 @@ namespace baithi.Migrations
                     b.HasKey("MaTinh");
 
                     b.ToTable("TinhThanhs");
+                });
+
+            modelBuilder.Entity("baithi.Models.PhuongXa", b =>
+                {
+                    b.HasOne("baithi.Models.TinhThanh", "TinhThanh")
+                        .WithMany("PhuongXas")
+                        .HasForeignKey("TinhThanhMaTinh");
+
+                    b.Navigation("TinhThanh");
+                });
+
+            modelBuilder.Entity("baithi.Models.TinhThanh", b =>
+                {
+                    b.Navigation("PhuongXas");
                 });
 #pragma warning restore 612, 618
         }
